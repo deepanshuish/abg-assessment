@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easecruit | Talent Assessment Hub</title>
+    <meta name="description" content="A premium talent assessment and candidate analytics dashboard for modern recruitment.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <span class="logo-dot"></span>
+                    <span class="logo-text">Ease<span>cruit</span></span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-assessments">
+                    <i data-lucide="file-spreadsheet"></i>
+                    <span>Assessments</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-analytics">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-profile">
+                <div class="profile-avatar">DS</div>
+                <div class="profile-info">
+                    <p class="profile-name">Deepanshu Sharma</p>
+                    <p class="profile-email">deepanshu@easecruit.com</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header" id="app-header">
+                <div class="header-left">
+                    <div class="date-display" id="current-date">Tuesday, June 23, 2026</div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="btn-notifications" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <button class="theme-toggle-btn" id="btn-theme-toggle" aria-label="Toggle Theme">
+                        <i data-lucide="sun" id="sun-icon"></i>
+                        <i data-lucide="moon" id="moon-icon" class="hidden"></i>
+                    </button>
+                    <div class="user-pill">
+                        <span class="status-indicator online"></span>
+                        <span class="user-role">Candidate</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- View 1: Dashboard View -->
+            <div class="content-view" id="dashboard-view">
+                <!-- Welcome Banner -->
+                <section class="welcome-banner">
+                    <div class="banner-content">
+                        <h1>Welcome back, Deepanshu!</h1>
+                        <p>Complete your pending assessments to unlock your candidate profile score and share it with top companies.</p>
+                    </div>
+                    <div class="banner-cta">
+                        <button class="btn btn-primary" id="btn-quick-start">
+                            <span>Start Pending Test</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Stats Grid -->
+                <section class="stats-grid" aria-label="Quick Stats">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper blue">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Average Score</span>
+                            <h3 class="stat-value">84%</h3>
+                            <span class="stat-change positive"><i data-lucide="trending-up"></i> Top 10%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper green">
+                            <i data-lucide="check-circle-2"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Completed Tests</span>
+                            <h3 class="stat-value">4 / 5</h3>
+                            <span class="stat-change neutral">1 remaining</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper purple">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Time Spent</span>
+                            <h3 class="stat-value">120m</h3>
+                            <span class="stat-change positive">Fast submission</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper orange">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">System Readiness</span>
+                            <h3 class="stat-value">Optimal</h3>
+                            <span class="stat-change positive"><i data-lucide="shield-check"></i> Verified</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Columns -->
+                <div class="dashboard-columns">
+                    <!-- Left: Assessments -->
+                    <div class="dashboard-column-left">
+                        <section class="section-container">
+                            <div class="section-header">
+                                <h2>Your Assessments</h2>
+                            </div>
+                            <div class="cards-grid">
+                                <!-- Assessment Card 1 (Active) -->
+                                <div class="assessment-card active-card">
+                                    <div class="card-status active">Pending</div>
+                                    <h3 class="card-title">Frontend Engineering Assessment</h3>
+                                    <p class="card-desc">Evaluates your skills in HTML5, CSS Grid, advanced Flexbox, ES6+ JavaScript, and responsive design systems.</p>
+                                    <div class="card-meta">
+                                        <div class="meta-item">
+                                            <i data-lucide="help-circle"></i>
+                                            <span>10 Questions</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="timer"></i>
+                                            <span>45 mins</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="bar-chart-2"></i>
+                                            <span>Intermediate</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn btn-primary btn-full" id="btn-start-frontend-test">Start Assessment</button>
+                                    </div>
+                                </div>
+
+                                <!-- Assessment Card 2 (Completed) -->
+                                <div class="assessment-card completed-card">
+                                    <div class="card-status completed"><i data-lucide="check"></i> Completed</div>
+                                    <h3 class="card-title">JavaScript Fundamentals</h3>
+                                    <p class="card-desc">Tests basic logic, variables, functions, scopes, closures, arrays, objects, and foundational programming concepts.</p>
+                                    <div class="card-meta">
+                                        <div class="meta-item">
+                                            <i data-lucide="help-circle"></i>
+                                            <span>15 Questions</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="timer"></i>
+                                            <span>30 mins</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="bar-chart-2"></i>
+                                            <span>Beginner</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="score-display">
+                                            <span>Score:</span>
+                                            <strong>92%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Assessment Card 3 (Locked) -->
+                                <div class="assessment-card locked-card">
+                                    <div class="card-status locked"><i data-lucide="lock"></i> Locked</div>
+                                    <h3 class="card-title">System Architecture & Design</h3>
+                                    <p class="card-desc">Covers scalability, load balancing, caching architectures, database sharding, and microservices design patterns.</p>
+                                    <div class="card-meta">
+                                        <div class="meta-item">
+                                            <i data-lucide="help-circle"></i>
+                                            <span>20 Questions</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="timer"></i>
+                                            <span>60 mins</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <i data-lucide="bar-chart-2"></i>
+                                            <span>Advanced</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn btn-secondary btn-full" disabled>Unlock via Pending Test</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right: Performance Chart -->
+                    <div class="dashboard-column-right">
+                        <section class="section-container">
+                            <div class="section-header">
+                                <h2>Skill Breakdown</h2>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-container" id="svg-chart-container">
+                                    <!-- Dynamic SVG chart will be rendered by JS -->
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-dot html"></span>
+                                        <span>HTML/CSS</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot js"></span>
+                                        <span>JavaScript</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot sys"></span>
+                                        <span>System Design</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot ux"></span>
+                                        <span>UI/UX</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section-container mt-4">
+                            <div class="section-header">
+                                <h2>Recent Activity</h2>
+                            </div>
+                            <div class="activity-timeline">
+                                <div class="timeline-item">
+                                    <span class="timeline-dot completed"></span>
+                                    <div class="timeline-content">
+                                        <p class="timeline-title">Passed JavaScript Fundamentals</p>
+                                        <span class="timeline-time">Yesterday, 4:32 PM</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-dot completed"></span>
+                                    <div class="timeline-content">
+                                        <p class="timeline-title">System Check Completed</p>
+                                        <span class="timeline-time">June 21, 2026</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-dot active"></span>
+                                    <div class="timeline-content">
+                                        <p class="timeline-title">Invited to Frontend Assessment</p>
+                                        <span class="timeline-time">June 20, 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Test Runner View (Hidden by default) -->
+            <div class="content-view hidden" id="test-runner-view">
+                <div class="test-runner-container">
+                    <header class="test-runner-header">
+                        <div class="test-header-left">
+                            <h2 id="test-runner-title">Frontend Engineering Assessment</h2>
+                            <div class="progress-container">
+                                <span class="progress-text" id="test-progress-text">Question 1 of 10</span>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="test-progress-bar" style="width: 10%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="test-header-right">
+                            <div class="timer-display" id="test-timer">
+                                <i data-lucide="timer" class="timer-icon"></i>
+                                <span id="timer-text">45:00</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="test-runner-body">
+                        <div class="question-container" id="question-card">
+                            <span class="question-badge" id="question-category">HTML & DOM</span>
+                            <h3 class="question-text" id="question-title">Which of the following is true about semantic elements?</h3>
+                            
+                            <div class="options-list" id="options-container">
+                                <!-- Dynamic Options will be injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="test-runner-footer">
+                        <button class="btn btn-secondary" id="btn-prev-question" disabled>
+                            <i data-lucide="chevron-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <button class="btn btn-primary" id="btn-next-question">
+                            <span>Next Question</span>
+                            <i data-lucide="chevron-right" id="next-icon"></i>
+                        </button>
+                    </footer>
+                </div>
+            </div>
+
+            <!-- View 3: Test Results View (Hidden by default) -->
+            <div class="content-view hidden" id="test-results-view">
+                <div class="results-container">
+                    <div class="results-header-glow"></div>
+                    <div class="results-card">
+                        <div class="results-badge"><i data-lucide="party-popper"></i> Assessment Completed</div>
+                        <h1>Well Done, Deepanshu!</h1>
+                        <p class="results-subtitle">You have successfully submitted the Frontend Engineering Assessment.</p>
+
+                        <!-- Big Circular Score Display -->
+                        <div class="score-circle-wrapper">
+                            <svg class="score-circle-svg" viewBox="0 0 120 120">
+                                <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+                                <circle class="circle-progress" cx="60" cy="60" r="50" id="results-circle-fill"></circle>
+                            </svg>
+                            <div class="score-circle-text">
+                                <span class="score-percent" id="results-percentage">80%</span>
+                                <span class="score-label" id="results-score-fraction">8 of 10</span>
+                            </div>
+                        </div>
+
+                        <!-- Score breakdown metrics -->
+                        <div class="results-metrics">
+                            <div class="metric-row">
+                                <span class="metric-name">HTML/CSS Mastery</span>
+                                <span class="metric-bar-wrapper">
+                                    <span class="metric-bar green" id="bar-html" style="width: 100%;"></span>
+                                </span>
+                                <span class="metric-value" id="val-html">100%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-name">JavaScript & DOM APIs</span>
+                                <span class="metric-bar-wrapper">
+                                    <span class="metric-bar blue" id="bar-js" style="width: 75%;"></span>
+                                </span>
+                                <span class="metric-value" id="val-js">75%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-name">UI/UX Best Practices</span>
+                                <span class="metric-bar-wrapper">
+                                    <span class="metric-bar purple" id="bar-ui" style="width: 67%;"></span>
+                                </span>
+                                <span class="metric-value" id="val-ui">67%</span>
+                            </div>
+                        </div>
+
+                        <div class="feedback-box">
+                            <div class="feedback-icon"><i data-lucide="message-square-quote"></i></div>
+                            <div class="feedback-text">
+                                <h3>Recruiter Feedback</h3>
+                                <p id="results-feedback-text">Strong frontend fundamentals. Excellent understanding of modern layout engines (CSS Grid/Flexbox) and clean code semantics. Recommend moving forward to technical interview stage.</p>
+                            </div>
+                        </div>
+
+                        <div class="results-actions">
+                            <button class="btn btn-primary" id="btn-return-dashboard">
+                                <i data-lucide="layout-dashboard"></i>
+                                <span>Return to Dashboard</span>
+                            </button>
+                            <a href="https://github.com/deepanshuish/abg-assessment" target="_blank" class="btn btn-secondary" id="btn-view-repo">
+                                <i data-lucide="github"></i>
+                                <span>View GitHub Repo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
