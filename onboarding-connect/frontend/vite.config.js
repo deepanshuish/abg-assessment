@@ -10,12 +10,18 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       port: 5173,
+      allowedHosts: ['abg.easecruit.com'],
       proxy: {
         '/api': {
           target: apiUrl,
           changeOrigin: true,
         },
       },
+    },
+    preview: {
+      port: 5173,
+      host: true,
+      allowedHosts: ['abg.easecruit.com'],
     },
   }
 })
